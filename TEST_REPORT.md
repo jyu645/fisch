@@ -20,6 +20,8 @@ Standalone Luau 0.749 passed `tests/statistics.test.lua`, checking validation, r
 
 Rule tests cover normalized protected mutation names, blank mutation data and normalized allowed rarity names. These are client-side decision rules only and do not validate actual selling or server-side protection.
 
+The manual-testing build passed all four standalone suites and compiled both consolidated source and loader with Luau 0.749. The new diagnostics tab, console messages, interface and cleanup were not exercised in Roblox or Wave and require the manual checklist.
+
 ## Outstanding
 
 Run a Studio client playtest for rendering, all window controls, search, repeat execution and cleanup. Test across viewport sizes and touch input. Implement and test an owner-controlled server integration before enabling any fishing, appraisal, selling, teleportation or hunting behavior. Test all protected-item rules and spending limits server-side, including adversarial requests. Test Wave separately if an authorized environment is provided.

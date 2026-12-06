@@ -37,6 +37,7 @@ local sections = {
         {"Catch notifications", "huntNotify"}, {"Stop on target", "huntStop"},
     },
     Profiles = {},
+    Diagnostics = {},
 }
 
 local function create(class, props, parent)
@@ -103,12 +104,29 @@ function UI.mount(controller)
     local coordinateText
     local function notify(message)
         notice.Text = tostring(message)
+        print("[WRATH FISCH] " .. notice.Text)
         local captured = notice.Text
         task.delay(3, function() if controller.alive and notice.Text == captured then notice.Text = "" end end)
     end
     local function render()
         coordinateText = nil
         for _, child in ipairs(list:GetChildren()) do if child:IsA("GuiObject") then child:Destroy() end end
+        if current == "Diagnostics" then
+            local checks = {
+                "BUILD: 1.0 development / runtime unverified",
+                "EXECUTOR: " .. executor,
+                "PROFILE SAVE API: " .. (type(writefile) == "function" and "present" or "missing"),
+                "PROFILE LOAD API: " .. (type(readfile) == "function" and "present" or "missing"),
+                "GAME ADAPTER: unavailable / all gameplay actions disabled",
+                "FUNCTION PRESENCE DOES NOT CONFIRM COMPATIBILITY",
+                "Errors and profile messages appear in the executor console.",
+            }
+            for _, line in ipairs(checks) do
+                local row = label(list, line, UDim2.new(1, -5, 0, 34), UDim2.new(), Color3.fromRGB(215, 155, 164), 12)
+                row.TextWrapped = true
+            end
+            return
+        end
         if current == "Profiles" then
             local info = label(list, "LOCAL PROFILE  /  default", UDim2.new(1, -5, 0, 35), UDim2.new(), Color3.fromRGB(255, 80, 95), 14)
             local save = button(list, "Save window size and feature search", UDim2.new(1, -5, 0, 42), UDim2.new())
@@ -146,7 +164,7 @@ function UI.mount(controller)
             end
         end
     end
-    local tabs = {"Fishing", "Appraisal", "Inventory", "World", "Smart Hunt", "Profiles"}
+    local tabs = {"Fishing", "Appraisal", "Inventory", "World", "Smart Hunt", "Profiles", "Diagnostics"}
     for i, name in ipairs(tabs) do
         local tab = button(sidebar, name, UDim2.new(1, -20, 0, 38), UDim2.fromOffset(10, 15 + (i - 1) * 45))
         controller:connect(tab.MouseButton1Click, function() current = name; render() end)

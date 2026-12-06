@@ -14,3 +14,4 @@
 - Configured the loader URL for `jyu645/fisch`; private-repository access is not included.
 - Added independently tested catch statistics and bounded history aggregation; no live game events are connected.
 - Hardened sale eligibility against case and whitespace differences in protected mutation names and rejected blank mutation data.
+- Added a diagnostics tab, initialization and tracked-callback console reporting, and a manual testing checklist.

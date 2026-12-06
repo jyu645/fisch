@@ -14,9 +14,10 @@ Run the consolidated script from an authorized client environment only after rev
 
 The `src` folder and `build.ps1` are development sources. Run `./build.ps1` in this folder to regenerate both standalone filenames. See the compatibility and test reports for limits.
 
+See `MANUAL_TESTING.md` for the runtime checklist and safe diagnostic reporting instructions.
+
 ## Decision rules
 
 `src/Rules.lua` contains pure, independently tested target matching, conservative sale eligibility, and appraisal budget checks. These rules are bundled but are not wired to live game actions or to a real data source. They do not replace server-side validation or protect actual inventory until an authorized adapter and server enforcement are implemented and tested. `tests/rules.test.lua` exercises synthetic inputs with the standalone Luau interpreter. `tests/profile.test.lua` exercises profile validation and storage failures using mock functions; it does not test Wave filesystem behavior.
 
 `src/Hunt.lua` provides a tested in-memory hunt state machine, including target matching, counters, elapsed time, and stop-on-match. It is not connected to any actual catches or UI controls and cannot hunt fish without an authorized event adapter.
-

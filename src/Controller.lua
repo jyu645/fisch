@@ -5,7 +5,10 @@ function Controller.new(adapter)
     return setmetatable({adapter = adapter, connections = {}, alive = true, settings = {}, waypoints = {}}, Controller)
 end
 function Controller:connect(signal, callback)
-    local connection = signal:Connect(callback)
+    local connection = signal:Connect(function(...)
+        local ok, err = pcall(callback, ...)
+        if not ok then warn("[WRATH FISCH] UI callback failed: " .. tostring(err)) end
+    end)
     table.insert(self.connections, connection)
     return connection
 end
