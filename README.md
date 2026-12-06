@@ -2,6 +2,10 @@
 
 Developer: WRATH COMPANY · Target: Wave · Status: development, unverified
 
+The owner reported that the previous interface opened in Wave 1.6.4. This redesigned build has not been runtime-tested. The adapter is empty by design: no verified authorized Fisch interface has been supplied. Game actions are disabled, not merely hidden by an executor compatibility check.
+
+The dashboard, animated particles and logo, icon navigation, theme cycle (Crimson, Violet, Ice and RGB), and particle visibility button are included for manual testing. Theme and particle settings are session-only. Gameplay switches, sliders and dropdowns are not implemented; unsupported rows are informational.
+
 `WRATH_FISCH_V1.lua` is the consolidated client script; `WRATH_FISCH.lua` is an identical alternate filename. The script attempts to identify the executor if `identifyexecutor` is present, uses the local PlayerGui, and reads local character coordinates. It makes no network requests and invokes no game remotes. Review the script before executing it. Wave execution has not been tested.
 
 The window provides category tabs, feature search, dragging, resizing, minimize and close, and an animated border. The World tab displays local coordinates when the character has a HumanoidRootPart. The Profiles tab implements one local UI profile using optional executor file APIs; runtime behavior is untested. The requested game-specific functionality appears as non-interactive unsupported rows; no game automation or inventory protections are implemented. Multiple profiles, dropdowns, toggles, real-time fishing statistics, glow and animated tab transitions remain unfinished. Styling and interaction require actual client testing.

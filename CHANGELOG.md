@@ -16,3 +16,4 @@
 - Hardened sale eligibility against case and whitespace differences in protected mutation names and rejected blank mutation data.
 - Added a diagnostics tab, initialization and tracked-callback console reporting, and a manual testing checklist.
 - Clean up a partially created interface if initialization fails; update public distribution documentation.
+- Added dashboard cards, animated logo and particles, icon navigation, tab motion, RGB and selectable accent themes, and a particle visibility control. This redesign has not been runtime-tested.

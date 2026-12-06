@@ -2,6 +2,8 @@
 
 **Wave: unverified.** No Wave instance was accessible and the script was not executed in Wave. The optional `identifyexecutor` call is guarded and errors are caught; its result cannot prove compatibility. The [Wave documentation](https://getwave.gg/documentation) lists `identifyexecutor`, but the installed version and behavior were not checked.
 
+User-reported observation: the prior build opened in Wave 1.6.4. This does not validate the redesign, other controls, or any game action.
+
 **Fisch: unsupported.** No authorized Fisch interface, catch data or server contract was supplied or inspected. Every game-specific action and data feature is disabled. Local character coordinates are generic Roblox client data and do not establish Fisch integration.
 
 **Interface: implemented, untested.** PlayerGui access, rendering, input, animation, resizing, closing and repeat execution have not been validated in a Roblox client. If the executor cannot access LocalPlayer or PlayerGui, the interface cannot start. Screen size and touch behavior have not been tested.

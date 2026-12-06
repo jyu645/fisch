@@ -6,6 +6,7 @@ local RunService = game:GetService("RunService")
 local HttpService = game:GetService("HttpService")
 
 local sections = {
+    Dashboard = {},
     Fishing = {
         {"Instant catch testing", "instantCatch"}, {"Automatic fishing", "autoFish"},
         {"Automatic casting", "cast"}, {"Automatic shaking", "shake"}, {"Automatic reeling", "reel"},
@@ -71,7 +72,7 @@ function UI.mount(controller)
     local gui = create("ScreenGui", {Name = "WRATH_FISCH_V1", ResetOnSpawn = false}, playerGui)
     controller.gui = gui
     local frame = create("Frame", {Name = "Window", BackgroundColor3 = Color3.new(0, 0, 0),
-        Size = UDim2.fromOffset(780, 520), Position = UDim2.new(0.5, -390, 0.5, -260),
+        Size = UDim2.fromOffset(740, 510), Position = UDim2.new(0.5, -370, 0.5, -255),
         ClipsDescendants = true, Active = true}, gui)
     round(frame, 8)
     local sizeConstraint = create("UISizeConstraint", {MinSize = Vector2.new(500, 330), MaxSize = Vector2.new(1100, 800)}, frame)
@@ -79,11 +80,21 @@ function UI.mount(controller)
     local pulse = TweenService:Create(outline, TweenInfo.new(1.6, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), {Color = Color3.fromRGB(255, 35, 55)})
     pulse:Play()
     local header = create("Frame", {BackgroundColor3 = Color3.fromRGB(10, 0, 2), Size = UDim2.new(1, 0, 0, 62), Active = true}, frame)
-    label(header, "WRATH  /  FISCH", UDim2.new(1, -120, 0, 26), UDim2.fromOffset(20, 8), Color3.fromRGB(255, 55, 73), 18).Font = Enum.Font.GothamBold
+    local logo = label(header, "◈  WRATH  /  FISCH", UDim2.new(1, -180, 0, 26), UDim2.fromOffset(20, 8), Color3.fromRGB(255, 55, 73), 18)
+    logo.Font = Enum.Font.GothamBlack
+    local logoPulse = TweenService:Create(logo, TweenInfo.new(2, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), {TextColor3 = Color3.fromRGB(255, 175, 185)})
+    logoPulse:Play()
     label(header, "V1.0   •   DEVELOPMENT BUILD", UDim2.new(1, -120, 0, 18), UDim2.fromOffset(21, 34), Color3.fromRGB(155, 123, 128), 10)
     local close = button(header, "×", UDim2.fromOffset(32, 30), UDim2.new(1, -42, 0, 10))
     local minimize = button(header, "–", UDim2.fromOffset(32, 30), UDim2.new(1, -80, 0, 10))
-    local sidebar = create("Frame", {BackgroundColor3 = Color3.fromRGB(9, 3, 4), Position = UDim2.fromOffset(0, 62), Size = UDim2.new(0, 165, 1, -62)}, frame)
+    local sidebar = create("ScrollingFrame", {BackgroundColor3 = Color3.fromRGB(9, 3, 4), Position = UDim2.fromOffset(0, 62), Size = UDim2.new(0, 165, 1, -62), CanvasSize = UDim2.fromOffset(0, 405), ScrollBarThickness = 3, BorderSizePixel = 0}, frame)
+    local particles = {}
+    for i = 1, 14 do
+        local dot = create("Frame", {BorderSizePixel = 0, BackgroundColor3 = Color3.fromRGB(220, 35, 54), BackgroundTransparency = 0.62,
+            Size = UDim2.fromOffset(i % 3 + 2, i % 3 + 2), Position = UDim2.new((i * 0.137) % 1, 0, (i * 0.271) % 1, 0), ZIndex = 1}, frame)
+        round(dot, 4)
+        particles[i] = {object = dot, phase = (i * 0.271) % 1, speed = 0.008 + i * 0.001}
+    end
     local search = create("TextBox", {PlaceholderText = "Search features...", Text = "", ClearTextOnFocus = false,
         TextColor3 = Color3.new(1, 1, 1), PlaceholderColor3 = Color3.fromRGB(130, 110, 113),
         Font = Enum.Font.Gotham, TextSize = 14, BackgroundColor3 = Color3.fromRGB(20, 8, 10),
@@ -101,7 +112,7 @@ function UI.mount(controller)
     end
     local status = label(frame, executor .. "  •  GAME ADAPTER UNAVAILABLE", UDim2.new(1, -195, 0, 25), UDim2.new(0, 180, 1, -32), Color3.fromRGB(195, 115, 125), 10)
     local notice = label(frame, "", UDim2.new(1, -195, 0, 24), UDim2.new(0, 180, 1, -54), Color3.fromRGB(255, 100, 110), 12)
-    local current = "Fishing"
+    local current = "Dashboard"
     local coordinateText
     local function notify(message)
         notice.Text = tostring(message)
@@ -112,6 +123,23 @@ function UI.mount(controller)
     local function render()
         coordinateText = nil
         for _, child in ipairs(list:GetChildren()) do if child:IsA("GuiObject") then child:Destroy() end end
+        if current == "Dashboard" then
+            local cards = {
+                {"SYSTEM ONLINE", "Interface loaded • development build"},
+                {"GAME ADAPTER  /  OFFLINE", "No supported integration is configured"},
+                {"PLAYER COORDINATES", "Available in the World tab"},
+                {"PROFILE STORAGE", (type(readfile) == "function" and type(writefile) == "function") and "APIs detected • runtime unverified" or "Executor file APIs unavailable"},
+                {"FEATURE STATUS", "Fishing, appraisal and selling are disabled"},
+            }
+            for _, data in ipairs(cards) do
+                local card = create("Frame", {Size = UDim2.new(1, -5, 0, 64), BackgroundColor3 = Color3.fromRGB(18, 8, 11), BorderSizePixel = 0}, list)
+                round(card, 6)
+                create("UIStroke", {Color = Color3.fromRGB(92, 19, 33), Thickness = 1}, card)
+                label(card, data[1], UDim2.new(1, -24, 0, 22), UDim2.fromOffset(12, 7), Color3.fromRGB(255, 85, 103), 12).Font = Enum.Font.GothamBold
+                label(card, data[2], UDim2.new(1, -24, 0, 22), UDim2.fromOffset(12, 32), Color3.fromRGB(180, 160, 165), 11)
+            end
+            return
+        end
         if current == "Diagnostics" then
             local checks = {
                 "BUILD: 1.0 development / runtime unverified",
@@ -165,14 +193,57 @@ function UI.mount(controller)
             end
         end
     end
-    local tabs = {"Fishing", "Appraisal", "Inventory", "World", "Smart Hunt", "Profiles", "Diagnostics"}
+    local tabs = {"Dashboard", "Fishing", "Appraisal", "Inventory", "World", "Smart Hunt", "Profiles", "Diagnostics"}
+    local icons = {"◈", "⌁", "◇", "▣", "◎", "✦", "▤", "⚙"}
     for i, name in ipairs(tabs) do
-        local tab = button(sidebar, name, UDim2.new(1, -20, 0, 38), UDim2.fromOffset(10, 15 + (i - 1) * 45))
-        controller:connect(tab.MouseButton1Click, function() current = name; render() end)
+        local tab = button(sidebar, icons[i] .. "   " .. name, UDim2.new(1, -20, 0, 36), UDim2.fromOffset(10, 10 + (i - 1) * 39))
+        controller:connect(tab.MouseButton1Click, function()
+            current = name
+            render()
+            list.Position = UDim2.fromOffset(188, 125)
+            TweenService:Create(list, TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {Position = UDim2.fromOffset(180, 125)}):Play()
+        end)
     end
+    local themes = {
+        {name = "CRIMSON", color = Color3.fromRGB(255, 35, 55)},
+        {name = "VIOLET", color = Color3.fromRGB(186, 55, 255)},
+        {name = "ICE", color = Color3.fromRGB(70, 200, 255)},
+        {name = "RGB", color = Color3.fromRGB(255, 40, 80)},
+    }
+    local themeIndex = 1
+    local themeButton = button(sidebar, "THEME  /  CRIMSON  ▾", UDim2.new(1, -20, 0, 32), UDim2.fromOffset(10, 327))
+    controller:connect(themeButton.MouseButton1Click, function()
+        themeIndex = themeIndex % #themes + 1
+        local selected = themes[themeIndex]
+        pulse:Cancel()
+        logoPulse:Cancel()
+        outline.Color = selected.color
+        logo.TextColor3 = selected.color
+        for _, particle in ipairs(particles) do particle.object.BackgroundColor3 = selected.color end
+        themeButton.Text = "THEME  /  " .. selected.name .. "  ▾"
+        notify("Theme: " .. selected.name)
+    end)
+    local particlesEnabled = true
+    local particleButton = button(sidebar, "PARTICLES  /  ON", UDim2.new(1, -20, 0, 32), UDim2.fromOffset(10, 365))
+    controller:connect(particleButton.MouseButton1Click, function()
+        particlesEnabled = not particlesEnabled
+        for _, particle in ipairs(particles) do particle.object.Visible = particlesEnabled end
+        particleButton.Text = particlesEnabled and "PARTICLES  /  ON" or "PARTICLES  /  OFF"
+    end)
     controller:connect(search:GetPropertyChangedSignal("Text"), render)
     local elapsed = 0
     controller:connect(RunService.Heartbeat, function(dt)
+        if themes[themeIndex].name == "RGB" then
+            local color = Color3.fromHSV((os.clock() * 0.08) % 1, 0.8, 1)
+            outline.Color = color
+            logo.TextColor3 = color
+        end
+        if particlesEnabled then
+            for _, particle in ipairs(particles) do
+                particle.phase = (particle.phase - dt * particle.speed) % 1
+                particle.object.Position = UDim2.new(particle.object.Position.X.Scale, 0, particle.phase, 0)
+            end
+        end
         elapsed += dt
         if elapsed < 1 then return end
         elapsed = 0
@@ -205,7 +276,7 @@ function UI.mount(controller)
     end)
     controller:connect(UserInputService.InputEnded, function(input) if input == drag then drag = nil end; if input == resize then resize = nil end end)
     controller:connect(close.MouseButton1Click, function() gui:Destroy() end)
-    controller:connect(gui.Destroying, function() pulse:Cancel(); controller:destroy() end)
+    controller:connect(gui.Destroying, function() pulse:Cancel(); logoPulse:Cancel(); controller:destroy() end)
     render()
     return gui
 end
