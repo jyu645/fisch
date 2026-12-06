@@ -24,6 +24,8 @@ The manual-testing build passed all four standalone suites and compiled both con
 
 The owner reported the prior interface opened in Wave 1.6.4. The subsequent redesigned interface has not been executed in Wave; its animation, theme controls, navigation, scrolling and cleanup require manual testing. Pure test suites remain independent of Roblox UI.
 
+Adapter tests cover unavailable capabilities, explicit rejection, thrown errors, invalid return types and successful results. They use synthetic adapter methods and do not test game interactions.
+
 ## Outstanding
 
 Run a Studio client playtest for rendering, all window controls, search, repeat execution and cleanup. Test across viewport sizes and touch input. Implement and test an owner-controlled server integration before enabling any fishing, appraisal, selling, teleportation or hunting behavior. Test all protected-item rules and spending limits server-side, including adversarial requests. Test Wave separately if an authorized environment is provided.

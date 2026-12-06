@@ -17,3 +17,4 @@
 - Added a diagnostics tab, initialization and tracked-callback console reporting, and a manual testing checklist.
 - Clean up a partially created interface if initialization fails; update public distribution documentation.
 - Added dashboard cards, animated logo and particles, icon navigation, tab motion, RGB and selectable accent themes, and a particle visibility control. This redesign has not been runtime-tested.
+- Fixed adapter result handling so a rejected action is not reported as successful; added standalone tests and source review.
