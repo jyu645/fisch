@@ -1,6 +1,6 @@
 # WRATH FISCH V1.0 — manual testing
 
-This is a development build, not a working Fisch automation release. Run only in an environment you are authorized to test. The repository is private; the included anonymous HTTP loader cannot retrieve its source. Use the downloadable `WRATH_FISCH.lua` file directly. Wave compatibility has not been verified.
+This is a development build, not a working Fisch automation release. Run only in an environment you are authorized to test. The repository is public and the Raw URL returned HTTP 200 during preparation. You may also use the downloadable `WRATH_FISCH.lua` file directly. Wave compatibility has not been verified.
 
 ## Before testing
 

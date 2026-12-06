@@ -69,6 +69,7 @@ function UI.mount(controller)
     local old = playerGui:FindFirstChild("WRATH_FISCH_V1")
     if old then old:Destroy() end
     local gui = create("ScreenGui", {Name = "WRATH_FISCH_V1", ResetOnSpawn = false}, playerGui)
+    controller.gui = gui
     local frame = create("Frame", {Name = "Window", BackgroundColor3 = Color3.new(0, 0, 0),
         Size = UDim2.fromOffset(780, 520), Position = UDim2.new(0.5, -390, 0.5, -260),
         ClipsDescendants = true, Active = true}, gui)

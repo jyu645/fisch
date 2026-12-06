@@ -10,7 +10,7 @@ Run the consolidated script from an authorized client environment only after rev
 
 ## Distribution
 
-`Loader.lua` points to `https://raw.githubusercontent.com/jyu645/fisch/main/WRATH_FISCH.lua`. The repository was private when last checked, so unauthenticated Raw requests will fail. Do not embed a private token in a client script. The loader requires Wave's documented `request` and `loadstring`; neither has been tested in Wave. A mutable branch URL can deliver changed code: review the source and use a commit URL for a fixed reviewed release.
+`Loader.lua` points to `https://raw.githubusercontent.com/jyu645/fisch/main/WRATH_FISCH.lua`. The repository is public and anonymous access returned HTTP 200 during preparation. The loader requires Wave's documented `request` and `loadstring`; neither has been tested in Wave. A mutable branch URL can deliver changed code: review the source and use a commit URL for a fixed reviewed release.
 
 The `src` folder and `build.ps1` are development sources. Run `./build.ps1` in this folder to regenerate both standalone filenames. See the compatibility and test reports for limits.
 

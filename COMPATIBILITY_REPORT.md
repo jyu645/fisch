@@ -16,6 +16,6 @@ Sale eligibility normalizes case and whitespace for selected rarities and protec
 
 The diagnostics tab reports executor identification and profile API presence. These are probes, not compatibility certification. Initialization and tracked UI callback failures are reported to the executor console; runtime behavior remains untested.
 
-**Distribution:** the configured GitHub repository was private when checked. Its raw file URL cannot be fetched anonymously until access changes; no private credentials are embedded.
+**Distribution:** the configured GitHub repository is public; an anonymous Raw request returned HTTP 200. This confirms HTTP access, not execution in Wave. No credentials are embedded.
 
 **Missing:** automation, fish detection, inventory protections, selling, appraising, target controls, fishing statistics, multiple profiles, and gameplay event handling.
