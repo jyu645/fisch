@@ -1,7 +1,7 @@
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
 $parts = @('-- WRATH FISCH V1.0 | generated from src | client development build')
-foreach ($name in @('Adapter', 'Rules', 'Hunt', 'Profile', 'Controller', 'UI')) {
+foreach ($name in @('Adapter', 'Rules', 'Hunt', 'Statistics', 'Profile', 'Controller', 'UI')) {
     $source = Get-Content -LiteralPath (Join-Path $root "src/$name.lua") -Raw
     $parts += "local $name = (function()`n$source`nend)()`n"
 }

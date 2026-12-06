@@ -21,3 +21,7 @@ Use one task per enabled feature, with a cancellation token and bounded wait; di
 ## Evidence boundaries
 
 No game-dependent interfaces were discovered or tested. Research into public executor APIs does not establish that a Fisch action is supported, authorized, or safe to call. Wave and the live Roblox client were unavailable.
+
+## Additional review
+
+[Roblox-Fish-Game](https://github.com/ezrafrost/Roblox-Fish-Game) describes a separate game with server-side fish rolls and inventory. It is an architectural reference, not a Fisch API; its license and relevant implementation have not been fully audited for reuse. A [public Fisch script](https://github.com/tgfgrrf/Fisch/blob/main/Fisch.lua) loads an external library dynamically; that makes the remote dependency and its future changes part of its trust boundary. Its full behavior, authorization and license were not verified. Neither project was executed or copied. Fluent's MIT license was reviewed previously; its source has not received a complete security audit and has not been integrated. No third-party code was incorporated, so no third-party code notices are required in the build.

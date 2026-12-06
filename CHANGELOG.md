@@ -12,3 +12,4 @@
 - Extracted and tested profile validation and storage error handling, including invalid versions and non-finite dimensions.
 - Added a synthetic-data-tested Smart Hunt state machine. Live catch events, controls and notifications remain unavailable.
 - Configured the loader URL for `jyu645/fisch`; private-repository access is not included.
+- Added independently tested catch statistics and bounded history aggregation; no live game events are connected.

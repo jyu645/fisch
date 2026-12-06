@@ -10,6 +10,8 @@
 
 **Independently tested:** pure target matching, conservative sale eligibility, appraisal budget decisions, and the hunt state machine using synthetic data under standalone Luau. These are dormant in the client: no Fisch data adapter, game workflow, or server-side protection is connected.
 
+Catch statistics and bounded history are also tested with synthetic inputs and remain disconnected from live game data and UI.
+
 **Distribution:** the configured GitHub repository was private when checked. Its raw file URL cannot be fetched anonymously until access changes; no private credentials are embedded.
 
 **Missing:** automation, fish detection, inventory protections, selling, appraising, target controls, fishing statistics, multiple profiles, and gameplay event handling.

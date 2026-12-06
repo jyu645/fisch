@@ -16,6 +16,8 @@ Standalone Luau 0.749 also passed `tests/profile.test.lua`: clamping, invalid ve
 
 Standalone Luau 0.749 passed `tests/hunt.test.lua`, which exercises a synthetic catch stream, target isolation, catch count, time, reset and stopping on a match. The state machine has not received a real game event, and no notification or fishing automation is wired to it.
 
+Standalone Luau 0.749 passed `tests/statistics.test.lua`, checking validation, rarity counts, history bounds and snapshot isolation. Inputs are synthetic.
+
 ## Outstanding
 
 Run a Studio client playtest for rendering, all window controls, search, repeat execution and cleanup. Test across viewport sizes and touch input. Implement and test an owner-controlled server integration before enabling any fishing, appraisal, selling, teleportation or hunting behavior. Test all protected-item rules and spending limits server-side, including adversarial requests. Test Wave separately if an authorized environment is provided.
