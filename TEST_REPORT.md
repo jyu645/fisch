@@ -18,6 +18,8 @@ Standalone Luau 0.749 passed `tests/hunt.test.lua`, which exercises a synthetic 
 
 Standalone Luau 0.749 passed `tests/statistics.test.lua`, checking validation, rarity counts, history bounds and snapshot isolation. Inputs are synthetic.
 
+Rule tests cover normalized protected mutation names, blank mutation data and normalized allowed rarity names. These are client-side decision rules only and do not validate actual selling or server-side protection.
+
 ## Outstanding
 
 Run a Studio client playtest for rendering, all window controls, search, repeat execution and cleanup. Test across viewport sizes and touch input. Implement and test an owner-controlled server integration before enabling any fishing, appraisal, selling, teleportation or hunting behavior. Test all protected-item rules and spending limits server-side, including adversarial requests. Test Wave separately if an authorized environment is provided.

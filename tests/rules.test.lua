@@ -22,6 +22,9 @@ item.favorite = false; item.rarity = " Secret "; expect(Rules.canSell(item, poli
 item.rarity = "DIVINE   SECRET"; expect(Rules.canSell(item, policy), false, "divine secret protected")
 item.rarity = "Common"; item.mutation = "Protected"; expect(Rules.canSell(item, policy), false, "mutation protected")
 item.mutation = nil; expect(Rules.canSell(item, policy), false, "unknown mutation denied")
+item.mutation = "  pRoTeCtEd  "; expect(Rules.canSell(item, policy), false, "normalized mutation protected")
+item.mutation = "   "; expect(Rules.canSell(item, policy), false, "blank mutation denied")
+item.mutation = "None"; item.rarity = " COMMON "; expect(Rules.canSell(item, policy), true, "normalized selected rarity")
 
 expect(Rules.canAppraise(90, 10, 100, false), true, "budget boundary")
 expect(Rules.canAppraise(90, 11, 100, false), false, "budget exceeded")

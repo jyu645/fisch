@@ -12,6 +12,8 @@
 
 Catch statistics and bounded history are also tested with synthetic inputs and remain disconnected from live game data and UI.
 
+Sale eligibility normalizes case and whitespace for selected rarities and protected mutations and denies blank mutation data. This is not an actual inventory safeguard until an authorized adapter and server enforce the policy.
+
 **Distribution:** the configured GitHub repository was private when checked. Its raw file URL cannot be fetched anonymously until access changes; no private credentials are embedded.
 
 **Missing:** automation, fish detection, inventory protections, selling, appraising, target controls, fishing statistics, multiple profiles, and gameplay event handling.

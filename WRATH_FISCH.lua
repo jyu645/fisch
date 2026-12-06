@@ -28,6 +28,16 @@ local function member(list, value)
     for _, candidate in ipairs(list) do if candidate == value then return true end end
     return false
 end
+local function normalized(value)
+    return string.lower(value):gsub("%s+", " "):match("^%s*(.-)%s*$")
+end
+local function memberNormalized(list, value)
+    local wanted = normalized(value)
+    for _, candidate in ipairs(list) do
+        if type(candidate) == "string" and normalized(candidate) == wanted then return true end
+    end
+    return false
+end
 
 function Rules.matches(fish, target)
     if type(fish) ~= "table" or type(target) ~= "table" then return false end
@@ -44,13 +54,13 @@ end
 function Rules.canSell(fish, policy)
     if type(fish) ~= "table" or type(policy) ~= "table" then return false, "Invalid data" end
     -- Unknown fields deny selling, including an unknown favorite state or mutation.
-    if type(fish.favorite) ~= "boolean" or type(fish.rarity) ~= "string" or fish.rarity == "" or type(fish.mutation) ~= "string" then return false, "Missing protection data" end
+    if type(fish.favorite) ~= "boolean" or type(fish.rarity) ~= "string" or normalized(fish.rarity) == "" or type(fish.mutation) ~= "string" or normalized(fish.mutation) == "" then return false, "Missing protection data" end
     if fish.favorite then return false, "Favorite" end
-    local rarity = string.lower(fish.rarity):gsub("%s+", " "):match("^%s*(.-)%s*$")
+    local rarity = normalized(fish.rarity)
     if rarity == "secret" or rarity == "divine secret" then return false, "Protected rarity" end
     if type(policy.allowedRarities) ~= "table" or type(policy.protectedMutations) ~= "table" then return false, "Missing policy" end
-    if member(policy.protectedMutations, fish.mutation) then return false, "Protected mutation" end
-    if not member(policy.allowedRarities, fish.rarity) then return false, "Rarity not selected" end
+    if memberNormalized(policy.protectedMutations, fish.mutation) then return false, "Protected mutation" end
+    if not memberNormalized(policy.allowedRarities, fish.rarity) then return false, "Rarity not selected" end
     return true, "Eligible for server validation"
 end
 
