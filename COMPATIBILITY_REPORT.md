@@ -1,0 +1,15 @@
+# Compatibility report
+
+**Wave: unverified.** No Wave instance was accessible and the script was not executed in Wave. The optional `identifyexecutor` call is guarded and errors are caught; its result cannot prove compatibility. The [Wave documentation](https://getwave.gg/documentation) lists `identifyexecutor`, but the installed version and behavior were not checked.
+
+**Fisch: unsupported.** No authorized Fisch interface, catch data or server contract was supplied or inspected. Every game-specific action and data feature is disabled. Local character coordinates are generic Roblox client data and do not establish Fisch integration.
+
+**Interface: implemented, untested.** PlayerGui access, rendering, input, animation, resizing, closing and repeat execution have not been validated in a Roblox client. If the executor cannot access LocalPlayer or PlayerGui, the interface cannot start. Screen size and touch behavior have not been tested.
+
+**Experimental:** one local interface profile uses `readfile`/`writefile` when present. Its validation and storage failure handling passed standalone mocked tests; there is no Wave runtime verification.
+
+**Independently tested:** pure target matching, conservative sale eligibility, appraisal budget decisions, and the hunt state machine using synthetic data under standalone Luau. These are dormant in the client: no Fisch data adapter, game workflow, or server-side protection is connected.
+
+**Distribution:** the configured GitHub repository was private when checked. Its raw file URL cannot be fetched anonymously until access changes; no private credentials are embedded.
+
+**Missing:** automation, fish detection, inventory protections, selling, appraising, target controls, fishing statistics, multiple profiles, and gameplay event handling.

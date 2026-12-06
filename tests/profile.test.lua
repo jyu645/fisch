@@ -1,0 +1,17 @@
+local Profile = require("../src/Profile")
+local value = {version = 1, width = 2000, height = 20, search = string.rep("x", 120)}
+local clean = assert(Profile.normalize(value))
+assert(clean.width == 1100 and clean.height == 330 and #clean.search == 100)
+assert(Profile.normalize({version = 2, width = 800, height = 500, search = ""}) == nil)
+assert(Profile.normalize({version = 1, width = math.huge, height = 500, search = ""}) == nil)
+assert(Profile.normalize({version = 1, width = 0/0, height = 500, search = ""}) == nil)
+local captured
+local ok = Profile.save(function(path, raw) assert(path == "WRATH_FISCH_profile.json"); captured = raw end, function(data) return tostring(data.width) end, value)
+assert(ok and captured == "1100")
+assert(not Profile.save(nil, function() end, value))
+assert(not Profile.save(function() error("disk failure") end, function() return "{}" end, value))
+local loaded = Profile.load(function() return "mock" end, function(raw) assert(raw == "mock"); return value end)
+assert(loaded.width == 1100)
+assert(Profile.load(function() error("missing") end, function() end) == nil)
+assert(Profile.load(function() return "invalid" end, function() error("bad json") end) == nil)
+print("PASS: profile validation, clamping and storage error handling")

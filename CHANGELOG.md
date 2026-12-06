@@ -1,0 +1,14 @@
+# Changelog
+
+## 1.0 — in development
+
+- Prepared a consolidated client script targeting an executor-hosted Roblox client.
+- Added optional executor identification and local character coordinate display.
+- Made unsupported gameplay rows non-interactive. No fishing, appraisal, inventory, hunting or teleport actions are implemented.
+- Wave and Fisch runtime compatibility remain unverified.
+- Added an experimental local UI profile, source research, version metadata and an unconfigured distribution loader.
+- Added pure target matching, sale eligibility and appraisal budget rules with synthetic-data tests. These do not perform game operations.
+- Updated the coordinate display without rebuilding the World tab every second.
+- Extracted and tested profile validation and storage error handling, including invalid versions and non-finite dimensions.
+- Added a synthetic-data-tested Smart Hunt state machine. Live catch events, controls and notifications remain unavailable.
+- Configured the loader URL for `jyu645/fisch`; private-repository access is not included.

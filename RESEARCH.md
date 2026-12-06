@@ -1,0 +1,23 @@
+# Research notes — 5 December 2026
+
+## Wave and execution model
+
+[Wave's API reference](https://getwave.gg/documentation) documents `request`, `loadstring`, `getgenv`, `identifyexecutor`, and workspace filesystem functions such as `readfile` and `writefile`. These are vendor documentation claims, not evidence that any installed Wave version provides or correctly implements them. Probe optional APIs and report errors; do not assume a function's presence establishes compatibility.
+
+An executor script commonly obtains a source string over HTTP, compiles it with `loadstring`, checks compilation errors, then calls the returned function. Fluent's [README](https://github.com/dawid-scripts/Fluent) shows this structure, while its [source](https://github.com/dawid-scripts/Fluent/blob/master/src/init.lua) uses Roblox services, modules and a ScreenGui. The runtime distribution and modular repository source are different forms. HTTP availability, response status, compilation and execution are separate failure points. Remote source is executable code, and a mutable branch allows its contents to change; review it and use a commit-pinned URL when repeatability matters. No third-party scripts were executed.
+
+## GitHub distribution
+
+GitHub's [raw file view](https://docs.github.com/en/repositories/working-with-files/using-files/viewing-and-understanding-files) serves the file content rather than the rendered page. A public raw URL generally follows `https://raw.githubusercontent.com/OWNER/REPO/REF/PATH`; a branch ref can change, while a commit ref identifies a specific revision. Private repositories require authenticated access; do not embed credentials in a client loader. The repository and owner are not yet known and no actual URL is asserted.
+
+## UI library assessment
+
+[Fluent](https://github.com/dawid-scripts/Fluent) is publicly available under its [MIT license](https://github.com/dawid-scripts/Fluent/blob/master/LICENSE), which requires preserving the notice when copying substantial portions. Its [SaveManager source](https://github.com/dawid-scripts/Fluent/blob/master/Addons/SaveManager.lua) was inspected as an example of separate configuration handling; the library was not executed or incorporated. Its executor-specific assumptions and dependencies would require a separate compatibility audit. The current interface is original project code and does not depend on Fluent.
+
+## Lifecycle and configuration
+
+Use one task per enabled feature, with a cancellation token and bounded wait; disabling or closing must invalidate the token. Track connections and disconnect them on teardown; Roblox documents [connection disconnection](https://create.roblox.com/docs/reference/engine/datatypes/RBXScriptConnection). Never persist enabled automation by default. Validate stored JSON, use safe filenames, handle missing APIs and filesystem errors, and never store secrets. The current build has no gameplay loops or toggles; its only profile holds UI size and search. Real game automation requires verified, owner-authorized interfaces and server-side validation.
+
+## Evidence boundaries
+
+No game-dependent interfaces were discovered or tested. Research into public executor APIs does not establish that a Fisch action is supported, authorized, or safe to call. Wave and the live Roblox client were unavailable.
